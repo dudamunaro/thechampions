@@ -1553,6 +1553,7 @@ img{max-width:100%;height:auto;display:block}
   <!-- Supabase: autenticação segura -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://sdk.mercadopago.com/js/v2"></script>
+<script src="https://www.mercadopago.com/v2/security.js" view="checkout"></script>
   <script>
     const SUPABASE_URL = 'https://owcdcpdzifcpafmtjhrw.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable__xOvIL5F1tAUNO_hN3f7TA_EZx0ejrE';
@@ -3909,6 +3910,9 @@ async function copiarPix() {
       await supabaseClient.functions.invoke(
         'criar-assinatura',
         {
+          headers: {
+            'X-meli-session-id': window.MP_DEVICE_SESSION_ID || ''
+          },
           body: {
             card_token_id: cardTokenId
           }
