@@ -1404,156 +1404,36 @@ img{max-width:100%;height:auto;display:block}
   }
 
 
-  /* ===== CHECKOUT DO PLANO MENSAL / MERCADO PAGO ===== */
-  .plano-checkout {
-    display: none;
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(255,255,255,.16);
-  }
-
-  .plano-checkout.ativo { display: block; }
-
-  .plano-checkout h3 {
-    margin: 0 0 .45rem;
-    color: var(--branco);
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 1.25rem;
-  }
-
-  .plano-checkout-texto {
-    color: rgba(255,255,255,.7);
-    font-size: .82rem;
-    line-height: 1.5;
-    margin-bottom: 1rem;
-  }
-
-  #form-checkout {
-    display: grid;
-    gap: .85rem;
-  }
-
-  .mp-campo,
-  #form-checkout input,
-  #form-checkout select {
-    width: 100%;
-    min-height: 46px;
-    border: 1px solid rgba(255,255,255,.22);
-    border-radius: 10px;
-    background: #fff;
-    color: #14161f;
-    padding: 0 12px;
-    font: inherit;
-  }
-
-  .mp-campo {
-    padding: 12px;
-  }
-
-  .mp-duas-colunas {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: .85rem;
-  }
-
-  #form-checkout__submit {
-    width: 100%;
-    min-height: 48px;
-    border: 0;
-    border-radius: 12px;
-    background: var(--dourado);
-    color: var(--marrom);
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  #form-checkout__submit:disabled {
+  /* ===== CHECKOUT EXTERNO E SITUAÇÃO DA ASSINATURA ===== */
+  #btn-abrir-assinatura:disabled {
     opacity: .65;
-    cursor: wait;
-  }
-
-  .mp-progress {
-    width: 100%;
-    height: 4px;
-  }
-
-  .mp-seguranca {
-    color: rgba(255,255,255,.62);
-    font-size: .74rem;
-    line-height: 1.45;
-  }
-
-  @media (max-width: 560px) {
-    .mp-duas-colunas { grid-template-columns: 1fr; }
-  }
-
-
-  /* ===== AJUSTE VISUAL DOS CAMPOS SEGUROS DO MERCADO PAGO ===== */
-  #form-checkout__cardNumber,
-  #form-checkout__expirationDate,
-  #form-checkout__securityCode {
-    height: 46px !important;
-    min-height: 46px !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-    display: block !important;
-  }
-
-  #form-checkout__cardNumber iframe,
-  #form-checkout__expirationDate iframe,
-  #form-checkout__securityCode iframe {
-    width: 100% !important;
-    height: 46px !important;
-    min-height: 46px !important;
-    display: block !important;
-    border: 0 !important;
-  }
-
-  #form-checkout input,
-  #form-checkout select {
-    height: 46px !important;
-    min-height: 46px !important;
-  }
-
-  #form-checkout {
-    gap: 12px !important;
-  }
-
-  .mp-duas-colunas {
-    gap: 12px !important;
-  }
-
-
-  /* ===== IDENTIFICAÇÃO DO ASSINANTE ===== */
-  .mp-email-conta {
-    display: grid;
-    gap: 6px;
-  }
-
-  .mp-email-label {
-    color: rgba(255,255,255,.86);
-    font-size: .78rem;
-    font-weight: 700;
-  }
-
-  #form-checkout__cardholderEmail[readonly] {
-    background: #eef1f6 !important;
-    color: #4a4d58 !important;
     cursor: not-allowed;
   }
 
-  .mp-email-conta small {
-    color: rgba(255,255,255,.62);
-    font-size: .72rem;
-    line-height: 1.45;
+  .plano-situacao {
+    margin-top: 1rem;
+    padding: .85rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.16);
+    color: rgba(255,255,255,.86);
+    background: rgba(255,255,255,.05);
+    font-size: .84rem;
+    line-height: 1.55;
+  }
+
+  .plano-situacao[data-tipo="aprovado"] {
+    border-color: rgba(110,231,183,.6);
+    color: #a7f3d0;
+  }
+
+  .plano-situacao[data-tipo="aviso"] {
+    border-color: rgba(253,224,71,.45);
+    color: #fef3c7;
   }
 
 </style>
   <!-- Supabase: autenticação segura -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://sdk.mercadopago.com/js/v2"></script>
-<script src="https://www.mercadopago.com/v2/security.js" view="checkout"></script>
   <script>
     const SUPABASE_URL = 'https://owcdcpdzifcpafmtjhrw.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable__xOvIL5F1tAUNO_hN3f7TA_EZx0ejrE';
@@ -1757,76 +1637,15 @@ let consulta = tabela
           Assinar plano mensal
         </button>
 
-        <div class="plano-checkout" id="plano-checkout">
-          <h3>Dados do cartão</h3>
-          <p class="plano-checkout-texto">
-            A assinatura é de R$ 1.200 por mês e possui renovação automática.
-          </p>
-
-          <form id="form-checkout">
-            <div id="form-checkout__cardNumber" class="mp-campo"></div>
-
-            <div class="mp-duas-colunas">
-              <div id="form-checkout__expirationDate" class="mp-campo"></div>
-              <div id="form-checkout__securityCode" class="mp-campo"></div>
-            </div>
-
-            <input
-              type="text"
-              id="form-checkout__cardholderName"
-              placeholder="Nome do titular"
-              autocomplete="cc-name">
-
-            <select id="form-checkout__issuer"></select>
-
-            <select id="form-checkout__installments"></select>
-
-            <div class="mp-duas-colunas">
-              <select id="form-checkout__identificationType"></select>
-
-              <input
-                type="text"
-                id="form-checkout__identificationNumber"
-                placeholder="CPF do titular">
-            </div>
-
-            <div class="mp-email-conta">
-              <span class="mp-email-label">Assinatura para</span>
-              <input
-                type="email"
-                id="form-checkout__cardholderEmail"
-                placeholder="E-mail da conta The Champions"
-                autocomplete="email"
-                readonly
-                aria-readonly="true">
-              <small>
-                Esta assinatura ficará vinculada à conta The Champions que está logada.
-                Para assinar para outra pessoa, saia desta conta e entre na conta dela.
-              </small>
-            </div>
-
-            <button
-              type="submit"
-              id="form-checkout__submit">
-              Confirmar assinatura
-            </button>
-
-            <progress
-              value="0"
-              class="mp-progress"
-              id="mp-progress">
-              Carregando...
-            </progress>
-
-            <p class="mp-seguranca">
-              Os dados do cartão são processados pelo Mercado Pago.
-              O The Champions Laporte recebe somente o token seguro do cartão.
-            </p>
-          </form>
+        <div id="plano-situacao" class="plano-situacao"
+          role="status" aria-live="polite">
+          Entre na sua conta para assinar ou consultar sua mensalidade.
         </div>
 
         <p class="plano-aviso">
-          É necessário estar logado para iniciar a assinatura.
+          Você será redirecionado ao Mercado Pago para confirmar a assinatura
+          recorrente de R$ 1.200 por mês. A confirmação do pagamento pode levar
+          alguns minutos. Os dados do cartão são informados apenas lá.
         </p>
       </div>
     </div>
@@ -3575,18 +3394,202 @@ async function copiarPix() {
   if (campoData) campoData.min = today;
   atualizarContaUI();
 
-  const MERCADO_PAGO_PUBLIC_KEY =
-    'APP_USR-670bff28-66ab-4c85-b3e2-2dadae3a895a';
+  // Assinatura mensal: checkout hospedado pelo Mercado Pago.
+  // O backend identifica o usuário pela sessão autenticada e define o valor.
+  let assinaturaEmProcessamento = false;
+  let consultaPlanoVersao = 0;
 
-  let mercadoPagoPlano = null;
-  let cardFormPlano = null;
+  function mostrarSituacaoPlano(texto, tipo = '') {
+    const el = document.getElementById('plano-situacao');
+    if (el) {
+      el.textContent = texto;
+      el.dataset.tipo = tipo;
+    }
+  }
 
-  async function abrirCheckoutPlanoMensal() {
+  function atualizarBotaoPlano(texto, desabilitado = false) {
+    const botao = document.getElementById('btn-abrir-assinatura');
+    if (botao) {
+      botao.textContent = texto;
+      botao.disabled = desabilitado;
+    }
+  }
+
+  function checkoutMercadoPagoSeguro(valor, idAssinatura) {
+    if (typeof valor !== 'string' || !valor.trim()) {
+      throw new Error('O Mercado Pago não retornou o link da assinatura.');
+    }
+
+    const url = new URL(valor);
+
+    const dominiosPermitidos = [
+      'www.mercadopago.com.br',
+      'mercadopago.com.br',
+      'www.mercadopago.com',
+      'mercadopago.com'
+    ];
+
+    if (
+      url.protocol !== 'https:' ||
+      !dominiosPermitidos.includes(url.hostname) ||
+      url.username || url.password || url.port ||
+      url.pathname.replace(/\/$/, '') !== '/subscriptions/checkout'
+    ) {
+      throw new Error('O endereço de pagamento retornado não é válido.');
+    }
+
+    const id = url.searchParams.get('preapproval_id');
+
+    // Não abre links genéricos de plano, pois eles não identificam
+    // a assinatura individual que foi vinculada ao cliente no backend.
+    if (!id || (idAssinatura && String(idAssinatura) !== id)) {
+      throw new Error('O link não identifica a assinatura deste cliente.');
+    }
+
+    return url.href;
+  }
+
+  async function consultarAssinaturasPlano(usuarioId) {
+    const { data, error } = await supabaseClient
+      .from('assinaturas')
+      .select('mercado_pago_id, status, pagamento_status, acesso_ate, checkout_url, criado_em')
+      .eq('usuario_id', usuarioId)
+      .not('mercado_pago_id', 'is', null)
+      .order('criado_em', { ascending: false });
+
+    if (error) throw error;
+
+    return data || [];
+  }
+
+  function assinaturaPaga(registros) {
+    return registros
+      .filter(registro =>
+        registro.pagamento_status === 'approved' &&
+        Number.isFinite(Date.parse(registro.acesso_ate)) &&
+        Date.parse(registro.acesso_ate) > Date.now()
+      )
+      .sort((a, b) =>
+        Date.parse(b.acesso_ate) - Date.parse(a.acesso_ate)
+      )[0];
+  }
+
+  function assinaturaEmAberto(registros) {
+    // Autorizações e pausas têm prioridade sobre checkouts pendentes.
+    return registros.find(r =>
+      ['authorized', 'active', 'paused'].includes(r.status)
+    ) || registros.find(r =>
+      ['pending', 'pendente'].includes(r.status)
+    );
+  }
+
+  function apresentarSituacaoPlano(registros) {
+    const paga = assinaturaPaga(registros);
+
+    if (paga) {
+      const validade = new Intl.DateTimeFormat('pt-BR', {
+        timeZone: 'America/Sao_Paulo',
+        dateStyle: 'short'
+      }).format(new Date(paga.acesso_ate));
+
+      mostrarSituacaoPlano(
+        'Pagamento confirmado. Mensalidade válida até ' + validade + '.',
+        'aprovado'
+      );
+      atualizarBotaoPlano('Mensalidade confirmada', true);
+      return;
+    }
+
+    const aberta = assinaturaEmAberto(registros);
+
+    if (aberta) {
+      if (['pending', 'pendente'].includes(aberta.status)) {
+        mostrarSituacaoPlano(
+          'Assinatura pendente. Caso já tenha confirmado o pagamento, aguarde a atualização.',
+          'aviso'
+        );
+        atualizarBotaoPlano(
+          aberta.checkout_url ? 'Continuar assinatura' : 'Aguardando confirmação',
+          !aberta.checkout_url
+        );
+      } else if (aberta.status === 'paused') {
+        mostrarSituacaoPlano(
+          'Sua assinatura está pausada. Consulte o Mercado Pago ou fale com a administração.',
+          'aviso'
+        );
+        atualizarBotaoPlano('Assinatura pausada', true);
+      } else {
+        const pagamento = aberta.pagamento_status;
+        const mensagem = pagamento === 'rejected'
+          ? 'Pagamento recusado. Consulte sua assinatura no Mercado Pago para regularizar.'
+          : pagamento === 'expired'
+            ? 'Mensalidade vencida. Aguarde ou regularize a cobrança no Mercado Pago.'
+            : ['refunded', 'charged_back', 'in_mediation'].includes(pagamento)
+              ? 'O pagamento precisa de regularização. Consulte o Mercado Pago.'
+              : 'Assinatura registrada. Aguardando confirmação do pagamento.';
+        mostrarSituacaoPlano(mensagem, 'aviso');
+        atualizarBotaoPlano('Assinatura registrada', true);
+      }
+      return;
+    }
+
+    mostrarSituacaoPlano('Nenhuma mensalidade ativa nesta conta.');
+    atualizarBotaoPlano('Assinar plano mensal');
+  }
+
+  async function atualizarSituacaoPlano() {
+    if (assinaturaEmProcessamento) return;
+
+    const versao = ++consultaPlanoVersao;
+
     try {
       const { data: { session }, error } =
         await supabaseClient.auth.getSession();
 
+      if (versao !== consultaPlanoVersao || assinaturaEmProcessamento) return;
       if (error) throw error;
+
+      if (!session?.user) {
+        mostrarSituacaoPlano(
+          'Entre na sua conta para assinar ou consultar sua mensalidade.'
+        );
+        atualizarBotaoPlano('Assinar plano mensal');
+        return;
+      }
+
+      mostrarSituacaoPlano('Consultando sua mensalidade...');
+      atualizarBotaoPlano('Consultando...', true);
+
+      const registros = await consultarAssinaturasPlano(session.user.id);
+
+      if (versao !== consultaPlanoVersao || assinaturaEmProcessamento) return;
+
+      apresentarSituacaoPlano(registros);
+    } catch (erro) {
+      if (versao !== consultaPlanoVersao || assinaturaEmProcessamento) return;
+      console.error('Erro ao consultar assinatura:', erro?.message);
+      mostrarSituacaoPlano(
+        'Não foi possível consultar a mensalidade. Tente novamente.',
+        'aviso'
+      );
+      atualizarBotaoPlano('Tentar novamente');
+    }
+  }
+
+  async function abrirCheckoutPlanoMensal() {
+    if (assinaturaEmProcessamento) return;
+
+    assinaturaEmProcessamento = true;
+    ++consultaPlanoVersao;
+    let redirecionando = false;
+
+    atualizarBotaoPlano('Preparando assinatura...', true);
+
+    try {
+      const { data: { session }, error: sessionError } =
+        await supabaseClient.auth.getSession();
+
+      if (sessionError) throw sessionError;
 
       if (!session?.user) {
         mostrarToast('Faça login para assinar o plano mensal.');
@@ -3594,373 +3597,118 @@ async function copiarPix() {
         return;
       }
 
-      const checkout =
-        document.getElementById('plano-checkout');
+      // Evita criar outra assinatura se a conta já tiver uma em andamento.
+      const registros = await consultarAssinaturasPlano(session.user.id);
+      const paga = assinaturaPaga(registros);
+      const aberta = assinaturaEmAberto(registros);
 
-      checkout.classList.add('ativo');
+      let destino;
 
-      const emailInput =
-        document.getElementById('form-checkout__cardholderEmail');
-
-      if (emailInput && session.user.email) {
-        emailInput.value = session.user.email;
+      if (paga) {
+        mostrarToast('Esta conta já possui uma mensalidade válida.');
+        return;
       }
 
-      document.getElementById('btn-abrir-assinatura')
-        ?.setAttribute('disabled', 'disabled');
+      if (aberta) {
+        if (
+          !['pending', 'pendente'].includes(aberta.status) ||
+          !aberta.checkout_url
+        ) {
+          mostrarToast('Já existe uma assinatura registrada para esta conta.');
+          return;
+        }
 
-      // Inicializa apenas uma vez enquanto o usuário preenche o cartão.
-      // Os campos de cartão são iframes seguros do Mercado Pago e não
-      // podem ser desmontados antes da geração do token.
-      if (!cardFormPlano) {
-        inicializarCardFormPlano();
+        destino = checkoutMercadoPagoSeguro(
+          aberta.checkout_url,
+          aberta.mercado_pago_id
+        );
+
+      } else {
+        // Sem número de cartão, CPF, valor, e-mail ou ID do usuário no body.
+        // A função determina os dados da assinatura no servidor.
+        const { data, error } = await supabaseClient.functions.invoke(
+          'criar-assinatura',
+          {
+            headers: {
+              Authorization: 'Bearer ' + session.access_token
+            },
+            body: {}
+          }
+        );
+
+        if (error) {
+          let mensagem = 'Não foi possível iniciar a assinatura.';
+
+          try {
+            const contexto = await error.context?.json();
+            if (typeof contexto?.error === 'string') {
+              mensagem = contexto.error;
+            }
+          } catch (_) {}
+
+          throw new Error(mensagem);
+        }
+
+        if (!data?.ok) {
+          throw new Error(
+            data?.error || 'Não foi possível iniciar a assinatura.'
+          );
+        }
+
+        destino = checkoutMercadoPagoSeguro(
+          data.checkout_url || data.init_point,
+          data.subscription_id || data.mercado_pago_id
+        );
       }
 
-      checkout.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center'
-      });
+      // Confirma que o usuário não trocou de conta no meio da operação.
+      const { data: sessaoAtual, error: erroSessao } =
+        await supabaseClient.auth.getSession();
+
+      if (erroSessao || sessaoAtual.session?.user?.id !== session.user.id) {
+        throw new Error('Sua sessão mudou. Entre novamente na sua conta.');
+      }
+
+      mostrarSituacaoPlano('Redirecionando para o Mercado Pago...');
+      atualizarBotaoPlano('Redirecionando...', true);
+      window.location.assign(destino);
+      redirecionando = true;
 
     } catch (erro) {
-      console.error(
-        'Erro ao abrir checkout do plano:',
-        erro
-      );
-
-      mostrarToast(
-        'Não foi possível abrir o formulário de assinatura.'
-      );
-    }
-  }
-
-  async function prepararNovaTentativaPlano() {
-    // Um CardToken do Mercado Pago é de uso único.
-    // Esta função só é chamada APÓS a tentativa atual terminar.
-    try {
-      if (
-        cardFormPlano &&
-        typeof cardFormPlano.unmount === 'function'
-      ) {
-        cardFormPlano.unmount();
+      console.error('Erro ao iniciar assinatura:', erro?.message);
+      mostrarToast(erro?.message || 'Não foi possível iniciar a assinatura.');
+    } finally {
+      if (!redirecionando) {
+        assinaturaEmProcessamento = false;
+        await atualizarSituacaoPlano();
       }
-    } catch (erro) {
-      console.warn(
-        'Não foi possível desmontar o CardForm anterior:',
-        erro
-      );
-    }
-
-    cardFormPlano = null;
-
-    const form =
-      document.getElementById('form-checkout');
-
-    if (form) {
-      form.reset();
-    }
-
-    // Dá tempo para os iframes anteriores serem removidos antes
-    // de montar uma nova instância.
-    await new Promise(resolve =>
-      setTimeout(resolve, 100)
-    );
-
-    const { data: { session } } =
-      await supabaseClient.auth.getSession();
-
-    const emailInput =
-      document.getElementById(
-        'form-checkout__cardholderEmail'
-      );
-
-    if (
-      emailInput &&
-      session?.user?.email
-    ) {
-      emailInput.value =
-        session.user.email;
-    }
-
-    inicializarCardFormPlano();
-  }
-
-  function inicializarCardFormPlano() {
-    if (typeof MercadoPago === 'undefined') {
-      mostrarToast(
-        'Não foi possível carregar o Mercado Pago.'
-      );
-      return;
-    }
-
-    mercadoPagoPlano =
-      new MercadoPago(
-        MERCADO_PAGO_PUBLIC_KEY
-      );
-
-    cardFormPlano =
-      mercadoPagoPlano.cardForm({
-        amount: '1200',
-        iframe: true,
-
-        form: {
-          id: 'form-checkout',
-
-          cardNumber: {
-            id: 'form-checkout__cardNumber',
-            placeholder: 'Número do cartão'
-          },
-
-          expirationDate: {
-            id: 'form-checkout__expirationDate',
-            placeholder: 'MM/AA'
-          },
-
-          securityCode: {
-            id: 'form-checkout__securityCode',
-            placeholder: 'CVV'
-          },
-
-          cardholderName: {
-            id: 'form-checkout__cardholderName',
-            placeholder: 'Nome do titular'
-          },
-
-          issuer: {
-            id: 'form-checkout__issuer',
-            placeholder: 'Banco emissor'
-          },
-
-          installments: {
-            id: 'form-checkout__installments',
-            placeholder: 'Parcelas'
-          },
-
-          identificationType: {
-            id: 'form-checkout__identificationType',
-            placeholder: 'Tipo de documento'
-          },
-
-          identificationNumber: {
-            id: 'form-checkout__identificationNumber',
-            placeholder: 'CPF do titular'
-          },
-
-          cardholderEmail: {
-            id: 'form-checkout__cardholderEmail',
-            placeholder: 'E-mail'
-          }
-        },
-
-        callbacks: {
-          onFormMounted: error => {
-            if (error) {
-              console.error(
-                'Erro ao carregar CardForm:',
-                error
-              );
-
-              mostrarToast(
-                'Não foi possível carregar o formulário do cartão.'
-              );
-            }
-          },
-
-          onSubmit: async event => {
-            event.preventDefault();
-
-            const botao =
-              document.getElementById(
-                'form-checkout__submit'
-              );
-
-            if (!botao || botao.disabled) {
-              return;
-            }
-
-            try {
-              // Confirma novamente qual conta The Champions está logada.
-              const { data: { session }, error: sessionError } =
-                await supabaseClient.auth.getSession();
-
-              if (sessionError) {
-                throw sessionError;
-              }
-
-              if (!session?.user?.email) {
-                mostrarToast(
-                  'Sua sessão expirou. Entre novamente.'
-                );
-                showPage('login');
-                return;
-              }
-
-              const emailConta =
-                document.getElementById(
-                  'form-checkout__cardholderEmail'
-                );
-
-              if (emailConta) {
-                emailConta.value =
-                  session.user.email;
-              }
-
-              // Bloqueia imediatamente novas tentativas enquanto
-              // esta requisição estiver em andamento.
-              botao.disabled = true;
-              botao.textContent =
-                'Processando assinatura...';
-
-              const dados =
-                cardFormPlano.getCardFormData();
-
-              const cardTokenId =
-                String(dados.token || '').trim();
-
-              if (!cardTokenId) {
-                throw new Error(
-                  'O Mercado Pago não gerou o token do cartão.'
-                );
-              }
-
-              await assinarPlanoMensal(
-                cardTokenId
-              );
-
-            } catch (erro) {
-              console.error(
-                'Erro no formulário da assinatura:',
-                erro
-              );
-
-              mostrarToast(
-                erro?.message ||
-                'Não foi possível processar os dados do cartão.'
-              );
-
-              // O CardToken do Mercado Pago é de uso único.
-              // Após uma tentativa, descartamos a instância anterior
-              // para que o próximo envio gere um token novo.
-              try {
-                await prepararNovaTentativaPlano();
-              } catch (resetErro) {
-                console.error(
-                  'Erro ao preparar nova tentativa:',
-                  resetErro
-                );
-              }
-
-              const novoBotao =
-                document.getElementById(
-                  'form-checkout__submit'
-                );
-
-              if (novoBotao) {
-                novoBotao.disabled = false;
-                novoBotao.textContent =
-                  'Confirmar assinatura';
-              }
-            }
-          },
-
-          onFetching: () => {
-            const progress =
-              document.getElementById(
-                'mp-progress'
-              );
-
-            if (progress) {
-              progress.removeAttribute(
-                'value'
-              );
-            }
-
-            return () => {
-              if (progress) {
-                progress.setAttribute(
-                  'value',
-                  '0'
-                );
-              }
-            };
-          }
-        }
-      });
-  }
-
-  async function assinarPlanoMensal(
-    cardTokenId
-  ) {
-    const { data: { session }, error: sessionError } =
-      await supabaseClient.auth.getSession();
-
-    if (sessionError) {
-      throw sessionError;
-    }
-
-    if (!session?.user) {
-      mostrarToast(
-        'Sua sessão expirou. Entre novamente.'
-      );
-
-      showPage('login');
-      return;
-    }
-
-    const { data, error } =
-      await supabaseClient.functions.invoke(
-        'criar-assinatura',
-        {
-          headers: {
-            'X-meli-session-id': window.MP_DEVICE_SESSION_ID || ''
-          },
-          body: {
-            card_token_id: cardTokenId
-          }
-        }
-      );
-
-    if (error) {
-      console.error(
-        'Erro ao chamar criar-assinatura:',
-        error
-      );
-
-      let mensagem =
-        'Não foi possível criar a assinatura.';
-
-      try {
-        const contexto =
-          await error.context?.json();
-
-        if (contexto?.error) {
-          mensagem = contexto.error;
-        }
-      } catch (_) {}
-
-      throw new Error(mensagem);
-    }
-
-    if (!data?.ok) {
-      throw new Error(
-        data?.error ||
-        'Não foi possível criar a assinatura.'
-      );
-    }
-
-    mostrarToast(
-      'Assinatura criada com sucesso!'
-    );
-
-    const botao =
-      document.getElementById(
-        'form-checkout__submit'
-      );
-
-    if (botao) {
-      botao.textContent =
-        'Assinatura criada';
     }
   }
+
+  // Atualiza a situação também quando o cliente retorna do checkout.
+  document.addEventListener('DOMContentLoaded', atualizarSituacaoPlano);
+
+  supabaseClient.auth.onAuthStateChange((evento) => {
+    if (['INITIAL_SESSION', 'SIGNED_IN', 'SIGNED_OUT'].includes(evento)) {
+      setTimeout(atualizarSituacaoPlano, 0);
+    }
+  });
+
+  window.addEventListener('pageshow', (evento) => {
+    if (evento.persisted) assinaturaEmProcessamento = false;
+    atualizarSituacaoPlano();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') atualizarSituacaoPlano();
+  });
+
+  setInterval(() => {
+    if (document.visibilityState === 'visible' &&
+        document.getElementById('page-home')?.classList.contains('active')) {
+      atualizarSituacaoPlano();
+    }
+  }, 60000);
 </script>
 </body>
 </html>
